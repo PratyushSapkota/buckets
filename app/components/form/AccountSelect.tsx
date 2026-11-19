@@ -1,5 +1,6 @@
 "use client";
 import { LedgerAccount } from "@/types/models";
+import { formatAccountName } from "@/utils/account-name";
 import { Select } from "@mantine/core";
 
 type props = {
@@ -16,7 +17,7 @@ export function AccountSelect({
 }: props) {
   const data = accounts.map((account) => ({
     value: account.account.id,
-    label: account.account.name,
+    label: formatAccountName(account.account.name),
   }));
   return (
     <Select

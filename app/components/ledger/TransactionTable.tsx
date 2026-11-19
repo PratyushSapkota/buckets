@@ -4,6 +4,7 @@ import { Loader, Table, Menu } from "@mantine/core";
 import type { AccountId } from "@/types/models";
 import { formatBalance } from "@/utils/balance";
 import { useLedger } from "./LedgerProvider";
+import { formatAccountName } from "@/utils/account-name";
 
 export function TransactionTable() {
   const { ledger } = useLedger();
@@ -29,8 +30,8 @@ export function TransactionTable() {
             </Table.Td>
             <Table.Td>
               {transaction.isTransfer
-                ? `${accountName(transaction.accountFromId)} → ${accountName(transaction.accountToId)}`
-                : accountName(transaction.accountId)}
+                ? `${formatAccountName(accountName(transaction.accountFromId))} → ${formatAccountName(accountName(transaction.accountToId))}`
+                : formatAccountName(accountName(transaction.accountId))}
             </Table.Td>
             <Table.Td>{transaction.category}</Table.Td>
             <Table.Td>{transaction.description}</Table.Td>

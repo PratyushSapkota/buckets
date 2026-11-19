@@ -1,17 +1,26 @@
 import { Box, Text, Flex } from "@mantine/core";
-import type { LocalChange } from "@/types/models";
+import type { AccountId, LocalChange, LedgerAccount } from "@/types/models";
 import {
   type LucideIcon,
   ArrowDownLeft,
   ArrowUpRight,
   ArrowLeftRight,
 } from "lucide-react";
+import { formatAccountName } from "@/utils/account-name";
 
 function assertNever(change: never): never {
   throw new Error(`Unsupported queued operation: ${JSON.stringify(change)}`);
 }
 
-export function QueueElement({ change }: { change: LocalChange }) {
+export function QueueElement({
+  change,
+  accounts,
+}: {
+  change: LocalChange;
+  accounts: ReadonlyMap<AccountId, LedgerAccount>;
+}) {
+  const accountName = (id: AccountId): string =>
+    accounts.get(id)?.account.name ?? `Unknown account (${id})`;
   type QueueElementValues = {
     heading: string;
     subHeading: string;
@@ -24,7 +33,7 @@ export function QueueElement({ change }: { change: LocalChange }) {
     case "account/create":
       elementValues = {
         heading: "Create Account",
-        subHeading: `${change.account.name} for ${change.account.bucket}`,
+        subHeading: `${formatAccountName(change.account.name)} for ${change.account.bucket}`,
         leftIcon: null,
         leftValue: null,
       };
@@ -41,7 +50,7 @@ export function QueueElement({ change }: { change: LocalChange }) {
       if (change.transaction.isTransfer) {
         elementValues = {
           heading: "Transfer money",
-          subHeading: "",
+          subHeading: `from ${formatAccountName(accountName(change.transaction.accountFromId))} to ${formatAccountName(accountName(change.transaction.accountToId))}`,
           leftIcon: ArrowLeftRight,
           leftValue: change.transaction.amountMinor,
         };
@@ -49,7 +58,7 @@ export function QueueElement({ change }: { change: LocalChange }) {
         const isExpense = change.transaction.amountMinor < 0;
         elementValues = {
           heading: isExpense ? "Add Expense" : "Add Income",
-          subHeading: `from account ${change.transaction.accountId}`,
+          subHeading: `from account ${formatAccountName(accountName(change.transaction.accountId))}`,
           leftIcon: isExpense ? ArrowUpRight : ArrowDownLeft,
           leftValue: change.transaction.amountMinor,
         };
