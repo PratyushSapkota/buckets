@@ -12,7 +12,11 @@ export function ChangeQueue() {
       <Button onClick={undoChange}>Undo Change</Button>
       <Button onClick={syncChanges}>Sync Changes</Button>
       {localChanges?.map((localChange) => (
-        <QueueElement key={localChange.sequence} change={localChange} accounts={ledger?.accounts} />
+        <QueueElement
+          key={localChange.sequence}
+          change={localChange}
+          accounts={ledger?.accounts ?? new Map()}
+        />
       ))}
     </Stack>
   );
