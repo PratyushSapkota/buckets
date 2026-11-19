@@ -1,5 +1,5 @@
-"use client"
-import { Box, Flex, Stack } from "@mantine/core";
+"use client";
+import { Box, Flex, Stack, Text } from "@mantine/core";
 import { AccountList } from "../components/ledger/AccountList";
 import { UserControl } from "../components/UserControl";
 import { TransactionTable } from "../components/ledger/TransactionTable";
@@ -12,7 +12,7 @@ export function DesktopView() {
       <Flex w={"100%"} h={"100dvh"}>
         <Stack justify="space-between" w={"20%"}>
           <AccountList />
-          <UserControl  />
+          <UserControl />
         </Stack>
 
         <Box w={"50%"}>
