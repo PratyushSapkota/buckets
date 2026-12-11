@@ -185,6 +185,7 @@ export function TransactionTable() {
         {sortedTransactions.length > 0 ? (
           sortedTransactions.map((transaction) => (
             <TransactionRow
+              key={transaction.id}
               isoDate={transaction.isoDate}
               amountMinor={transaction.amountMinor}
               category={transaction.category}
