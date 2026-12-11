@@ -103,10 +103,9 @@ function TransactionRow({
 
 export function TransactionTable() {
   const { ledger } = useLedger();
-  if (ledger == null) return <Loader aria-label="Loading transactions" />;
-
   const [sortKey, setSortKey] = useState<SortKey>("date");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
+  if (ledger == null) return <Loader aria-label="Loading transactions" />;
 
   function handleSort(key: SortKey) {
     // flip direction
@@ -205,7 +204,9 @@ export function TransactionTable() {
             />
           ))
         ) : (
-          <Table.Tr>No transactions yet.</Table.Tr>
+          <Table.Tr>
+            <Table.Td colSpan={5}>No transactions yet.</Table.Td>
+          </Table.Tr>
         )}
       </Table.Tbody>
     </Table>
