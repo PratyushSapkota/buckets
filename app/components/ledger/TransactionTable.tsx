@@ -85,7 +85,6 @@ function TransactionRow({
                 month: "short",
                 day: "numeric",
                 year: "numeric",
-                timeZone: "UTC",
               })}
             </time>
           </Table.Td>
