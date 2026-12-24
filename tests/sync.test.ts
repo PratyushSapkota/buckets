@@ -5,7 +5,14 @@ const mocks = vi.hoisted(() => ({
   session: vi.fn(), getSheet: vi.fn(), getAccounts: vi.fn(), getTransactions: vi.fn(), insertRows: vi.fn(), save: vi.fn(),
 }));
 vi.mock("next-auth", () => ({ getServerSession: mocks.session }));
-vi.mock("@/lib/auth", () => ({ authOptions: {} }));
+vi.mock("@/lib/config", () => ({
+  getServerConfig: () => ({
+    NEXTAUTH_SECRET: "test-secret-for-config-isolation-only",
+    GOOGLE_OAUTH_CLIENT_ID: "test-client",
+    GOOGLE_OAUTH_CLIENT_SECRET: "test-client-secret",
+  }),
+}));
+vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("@/lib/sheets/client", () => ({ getSheet: mocks.getSheet }));
 vi.mock("@/lib/sheets/accounts", () => ({ getAccounts: mocks.getAccounts }));
 vi.mock("@/lib/sheets/transactions", () => ({ getTransactions: mocks.getTransactions }));
