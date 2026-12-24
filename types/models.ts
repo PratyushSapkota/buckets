@@ -61,7 +61,7 @@ export type CategoryAmount = Record<
 export type SourceData = {
   accounts: AccountWithBalance[];
   categoricalAmount: CategoryAmount;
-  transaction: Transaction[]
+  transaction: Transaction[];
 };
 
 type CategoryTotal = Readonly<{
@@ -83,4 +83,5 @@ export type LedgerTransaction = Readonly<{
 export type Ledger = Readonly<{
   accounts: ReadonlyMap<AccountId, LedgerAccount>;
   transactions: ReadonlyMap<TransactionId, LedgerTransaction>;
+  categories: ReadonlySet<string>;
 }>;

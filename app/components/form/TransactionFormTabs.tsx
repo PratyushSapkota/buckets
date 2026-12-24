@@ -13,6 +13,7 @@ import { addExpense, addIncome, addTransfer } from "./transactionActions";
 import { useLedger } from "../ledger/LedgerProvider";
 import { AccountId, Ledger, LedgerAccount, LocalChange } from "@/types/models";
 import { AccountSelect } from "./AccountSelect";
+import { CategorySelect } from "./CategorySelect";
 
 type TransactionType = "income" | "expense" | "transfer";
 
@@ -152,7 +153,7 @@ function TransactionForm({
       setSubmitError(
         error instanceof Error ? error.message : "Please contact support",
       );
-      console.log(error)
+      console.log(error);
     }
   };
 
@@ -228,12 +229,18 @@ function TransactionForm({
               />
             </Grid.Col>
             <Grid.Col span={6}>
-              <TextInput
+              {/* <TextInput
                 label="Category"
                 value={values.category}
                 onChange={(e) =>
                   setFieldValue("category", e.currentTarget.value)
                 }
+              /> */}
+              <CategorySelect
+                label="Category"
+                selectedValue={values.category}
+                onChange={(e) => setFieldValue("category", e)}
+                categories={ledger.categories}
               />
             </Grid.Col>
           </>

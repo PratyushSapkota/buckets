@@ -18,6 +18,7 @@ export function computeLedger(
   const accounts = new Map<AccountId, LedgerAccount>();
   const transactions = new Map<TransactionId, LedgerTransaction>();
 
+  // balance
   function recomputeBalance(id: AccountId, delta: number) {
     const existing = accounts.get(id);
     if (!existing)
@@ -28,6 +29,7 @@ export function computeLedger(
     });
   }
 
+  // set source accounts
   for (const { balanceMinor, ...account } of sourceData.accounts) {
     accounts.set(account.id, {
       account: account,
@@ -39,6 +41,7 @@ export function computeLedger(
     });
   }
 
+  // set source transactions
   for (const transaction of sourceData.transaction) {
     transactions.set(transaction.id, {
       origin: "source",
@@ -46,6 +49,7 @@ export function computeLedger(
     });
   }
 
+  // local changes
   for (const change of changes) {
     switch (change.action) {
       case "account/create":
@@ -81,7 +85,16 @@ export function computeLedger(
     }
   }
 
-  return { accounts: accounts, transactions: transactions };
+  // get all categories from transactions (local and source)
+  const categories = new Set<string>();
+  transactions.forEach((transaction, id) => {
+    categories.add(transaction.transaction.category);
+  });
+  return {
+    accounts: accounts,
+    transactions: transactions,
+    categories: categories,
+  };
 }
 
 export function validateTransactionAccount(
